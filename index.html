@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pendaftaran Siswa Baru | Universitas Pasti Jaya</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo-area">
+                <div class="logo">
+                    <div class="logo-circle">UPJ</div>
+                    <div class="logo-title">
+                        <h2>UNIVERSITAS PASTI JAYA</h2>
+                        <p>Fakultas Teknik Indonesia</p>
+                    </div>
+                </div>
+            </div>
+            <div class="header-title">
+                <h1>SISTEM PENDAFTARAN MAHASISWA BARU</h1>
+            </div>
+        </div>
+
+        <!-- Dashboard Statistik -->
+        <div class="stats-dashboard">
+            <div class="stat-card clickable" id="statSiswaCard">
+                <div class="stat-icon">👨‍🎓</div>
+                <div class="stat-info">
+                    <h3 id="statSiswa">0</h3>
+                    <p>SISWA</p>
+                </div>
+            </div>
+            <div class="stat-card clickable" id="statLakiCard">
+                <div class="stat-icon">♂️</div>
+                <div class="stat-info">
+                    <h3 id="statLaki">0</h3>
+                    <p>LAKI-LAKI</p>
+                </div>
+            </div>
+            <div class="stat-card clickable" id="statPerempuanCard">
+                <div class="stat-icon">♀️</div>
+                <div class="stat-info">
+                    <h3 id="statPerempuan">0</h3>
+                    <p>PEREMPUAN</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">👥</div>
+                <div class="stat-info">
+                    <h3 id="statPengunjung">128</h3>
+                    <p>PENGUNJUNG</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Form Pendaftaran -->
+        <div class="section-title">📝 INPUT PENDAFTARAN</div>
+        
+        <div class="form-grid">
+            <div class="input-group">
+                <label>JUMLAH INPUT DATA</label>
+                <input type="number" id="jumlahInput" min="1" value="5">
+            </div>
+            <div class="input-group">
+                <label>KODE PENDAFTARAN</label>
+                <input type="text" id="kodePendaftaran" readonly>
+            </div>
+            <div class="input-group">
+                <label>NAMA PENDAFTAR</label>
+                <input type="text" id="namaPendaftar" placeholder="Nama Lengkap">
+            </div>
+            <div class="input-group">
+                <label>JENIS KELAMIN</label>
+                <select id="jenisKelamin">
+                    <option value="Laki-laki">Laki-laki</option>
+                    <option value="Perempuan">Perempuan</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label>TTL (Tempat, Tgl Lahir)</label>
+                <input type="text" id="ttl" placeholder="Jakarta, 12 Mei 2003">
+            </div>
+            <div class="input-group">
+                <label>ASAL SEKOLAH</label>
+                <input type="text" id="asalSekolah" placeholder="Nama SMA/SMK">
+            </div>
+            <div class="input-group">
+                <label>TEMPAT TES</label>
+                <select id="tempatTes">
+                    <option value="A">A = Gedung A</option>
+                    <option value="B">B = Gedung B</option>
+                    <option value="V">V = Viktor</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label>BULAN TES</label>
+                <select id="bulanTes">
+                    <option>Januari</option><option>Februari</option><option>Maret</option>
+                    <option>April</option><option>Mei</option><option>Juni</option>
+                    <option>Juli</option><option>Agustus</option><option>September</option>
+                    <option>Oktober</option><option>November</option><option>Desember</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label>PEKERJAAN ORTU</label>
+                <select id="pekerjaanOrtu">
+                    <option>PNS</option><option>Swasta</option><option>Wiraswasta</option>
+                    <option>Petani</option><option>TNI/Polri</option><option>Buruh</option>
+                    <option>Dokter</option><option>Guru</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label>NILAI MATEMATIKA</label>
+                <input type="number" id="matematika" placeholder="0-100" step="1">
+            </div>
+            <div class="input-group">
+                <label>NILAI BAHASA INGGRIS</label>
+                <input type="number" id="bahasaInggris" placeholder="0-100" step="1">
+            </div>
+            <div class="input-group">
+                <label>NILAI PENGETAHUAN UMUM</label>
+                <input type="number" id="pengetahuanUmum" placeholder="0-100" step="1">
+            </div>
+        </div>
+
+        <div class="button-group">
+            <button class="btn-primary" id="btnSimpan">💾 SIMPAN</button>
+            <button class="btn-primary" id="btnNext">⏩ NEXT</button>
+            <button class="btn-secondary" id="btnResetForm">🔄 RESET</button>
+            <button class="btn-reset" id="btnHapusSemua">🗑️ HAPUS SEMUA</button>
+        </div>
+
+        <!-- Tabel -->
+        <div class="section-title">📋 TABEL DATA PENDAFTAR</div>
+
+        <div class="table-info">
+            <div class="jumlah-data" id="infoJumlahData">📊 Total Data: 0</div>
+            <div class="info-badge">⭐ Keterangan: Lulus (≥70) | Cadangan (60-69) | Tidak Lulus (<60)</div>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID KODE</th><th>NAMA</th><th>TEMPAT LAHIR</th><th>JK</th>
+                        <th>TGL LAHIR</th><th>PEKERJAAN ORTU</th><th>TEMPAT TES</th>
+                        <th>BULAN TES</th><th>ASAL SEKOLAH</th><th>B.INGGRIS</th>
+                        <th>MATEMATIKA</th><th>PENGETAHUAN UMUM</th><th>RATA-RATA</th><th>KETERANGAN</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                    <tr><td colspan="14" style="text-align:center">📭 Belum ada data</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Summary Box di bawah tabel -->
+        <div class="summary-box">
+            <div class="summary-item clickable-summary" id="summaryTotalBox">
+                <span>📋 Jumlah Pendaftar :</span>
+                <strong id="summaryTotal">0</strong>
+            </div>
+            <div class="summary-item clickable-summary" id="summaryLulusBox">
+                <span>✅ Jumlah Lulus :</span>
+                <strong class="success" id="summaryLulus">0</strong>
+            </div>
+            <div class="summary-item clickable-summary" id="summaryCadanganBox">
+                <span>⚠️ Jumlah Cadangan :</span>
+                <strong class="warning" id="summaryCadangan">0</strong>
+            </div>
+            <div class="summary-item clickable-summary" id="summaryTidakLulusBox">
+                <span>❌ Jumlah Tidak Lulus :</span>
+                <strong class="danger" id="summaryTidakLulus">0</strong>
+            </div>
+        </div>
+
+        <!-- Modal -->
+        <div id="modalList" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 id="modalTitle">Daftar Peserta</h2>
+                    <span class="modal-close">&times;</span>
+                </div>
+                <div class="modal-body" id="modalBody"></div>
+            </div>
+        </div>
+
+        <div class="footer-note">© FARISSA NADYA - 221011450467 - 2022/2023</div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
